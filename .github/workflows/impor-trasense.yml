@@ -1,0 +1,25 @@
+name: Impor paket TRASENSE
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/impor-trasense.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  impor:
+    if: github.repository == 'Hans00-ch/TRASENSE' && github.event.before == '9c4adada99781eeb74b7af8f99a5922ae263c6ae'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verifikasi paket dan simpan struktur proyek
+        run: |
+          set -euo pipefail
+          echo '2f28a43b32009bb34c1ad6a0c253ec16e47c20844298f772e2c53a2e9e220f45  TRASENSE.zip' | sha256sum -c -
+          unzip -qn TRASENSE.zip
+          git add --all
+          test "$(git ls-files | wc -l)" -eq 123
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Impor kode, model 3D, firmware dan skema TRASENSE'
+          git push origin HEAD:main
