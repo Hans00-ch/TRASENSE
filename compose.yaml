@@ -1,0 +1,17 @@
+name: smart-trash
+services:
+  emqx:
+    image: emqx/emqx:5.8.8
+    hostname: broker.trash.local
+    environment:
+      EMQX_NODE_NAME: emqx@broker.trash.local
+      EMQX_TELEMETRY__ENABLE: "false"
+      EMQX_AUTHENTICATION: '[{mechanism = password_based, backend = built_in_database, user_id_type = username, bootstrap_type = plain, bootstrap_file = "/opt/emqx/etc/initial.csv"}]'
+    ports:
+      - "1883:1883"
+      - "127.0.0.1:18083:18083"
+    volumes:
+      - ./initial.csv:/opt/emqx/etc/initial.csv:ro
+      - emqx_data:/opt/emqx/data
+volumes:
+  emqx_data:

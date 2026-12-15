@@ -1,0 +1,29 @@
+﻿Node,Kode,Jalur,Dari,Ke,Keterangan
+1,K1,BAT+,BT1 (+) / holder (+),J1 (+) lalu SW1 COM,Positif paket melalui sakelar
+1,K2,SERI,BT1 (−),BT2 (+),Sambungan internal holder 2S
+1,K3,SW+,SW1 A,U1 IN+,Aktif pada posisi ON. SW1 B kosong
+1,K4,GND,BT2 (−) / holder (−),J1 (−) lalu U1 IN−,Negatif paket
+1,K5,+5V,U1 OUT+,U2 VIN,"Keluaran teratur 5,00 V dari step-down"
+1,K6,+5V,U1 OUT+,S1 VCC,Daya sensor
+1,K7,GND,U1 OUT−,U2 GND,Acuan tegangan papan
+1,K8,GND,U1 OUT−,S1 GND,Acuan tegangan sensor
+1,K9,TRIG,U2 GPIO4,S1 TRIG,Pulsa pemicu 10 µs
+1,K10,ECHO,S1 ECHO,R1 A,Pulsa dari sensor sebelum pembagi
+1,K11,N,R1 B,Titik N,Simpul pembagi tegangan
+1,K12,N,Titik N,U2 GPIO5,"Ideal 3,33 V saat ECHO 5 V"
+1,K13,N,Titik N,R2 A,Cabang ke resistor bawah
+1,K14,GND,R2 B,U1 OUT−,Jalur balik pembagi tegangan
+2,K1,BAT+,BT1 (+) / holder (+),J1 (+) lalu SW1 COM,Positif paket melalui sakelar
+2,K2,SERI,BT1 (−),BT2 (+),Sambungan internal holder 2S
+2,K3,SW+,SW1 A,U1 IN+,Aktif pada posisi ON. SW1 B kosong
+2,K4,GND,BT2 (−) / holder (−),J1 (−) lalu U1 IN−,Negatif paket
+2,K5,+5V,U1 OUT+,U2 VIN,"Keluaran teratur 5,00 V dari step-down"
+2,K6,+5V,U1 OUT+,S1 VCC,Daya sensor
+2,K7,GND,U1 OUT−,U2 GND,Acuan tegangan papan
+2,K8,GND,U1 OUT−,S1 GND,Acuan tegangan sensor
+2,K9,TRIG,U2 GPIO4,S1 TRIG,Pulsa pemicu 10 µs
+2,K10,ECHO,S1 ECHO,R1 A,Pulsa dari sensor sebelum pembagi
+2,K11,N,R1 B,Titik N,Simpul pembagi tegangan
+2,K12,N,Titik N,U2 GPIO5,"Ideal 3,33 V saat ECHO 5 V"
+2,K13,N,Titik N,R2 A,Cabang ke resistor bawah
+2,K14,GND,R2 B,U1 OUT−,Jalur balik pembagi tegangan

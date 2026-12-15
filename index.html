@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0a09" />
+    <meta name="description" content="Visualisasi 3D real-time Smart Trash Monitoring — TS001 8L, sensor HC-SR04 di dalam tutup." />
+    <title>TRASENSE · Model 3D</title>
+    <script>
+      // diagnosis cepat saat presentasi: buka ?debug=1 untuk melihat error di judul tab
+      if (new URLSearchParams(location.search).has('debug')) {
+        window.addEventListener('error', (e) => {
+          document.title = 'ERR: ' + (e.message || 'unknown');
+        });
+        window.addEventListener('unhandledrejection', (e) => {
+          document.title = 'REJ: ' + (e.reason && e.reason.message ? e.reason.message : e.reason);
+        });
+      }
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0a'/%3E%3Cpath d='M11 12h10l-1 12h-8l-1-12Z' stroke='%23d6a35c' stroke-width='1.8' fill='none'/%3E%3Cpath d='M9 12h14' stroke='%23d6a35c' stroke-width='1.8'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" role="img" aria-label="Visualisasi 3D dua tempat sampah pintar dengan sensor ultrasonik di dalam tutup"></canvas>
+      <div class="fx-grain"></div>
+      <div class="fx-vignette"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <img class="trLogo" src="../trasense.png" alt="TRASENSE">
+          <div class="brand-txt">
+            <h1>Model 3D</h1>
+            <p>TS001 8 L · DevKit V1 / 30 pin</p>
+          </div>
+        </div>
+        <div class="director">
+          <div class="modes" role="group" aria-label="Sumber visualisasi">
+            <button id="liveMode" aria-pressed="true">Realtime</button>
+            <button id="simMode" aria-pressed="false">Simulasi</button>
+          </div>
+          <button id="playTour" title="Isi kedua tempat sampah sesuai penggeser sambil menggerakkan kamera">▶ Putar simulasi</button>
+          <button id="rewind" title="Ulangi dari awal" aria-label="Ulangi dari awal" hidden>↺</button>
+        </div>
+        <div class="topbar-right">
+          <div class="chip" id="linkChip" data-state="offline">
+            <i class="dot"></i><span id="linkText">OFFLINE</span>
+          </div>
+          <div class="chip mono" id="clock">--:--:--</div>
+        </div>
+      </header>
+
+      <div id="timeLine" hidden><div></div></div>
+      <aside class="cards" id="cards"></aside>
+
+      <div class="bottombar">
+        <div class="hint">
+          <span>Geser untuk memutar</span><i></i><span>Scroll zoom</span><i></i><span>Klik tutup / kotak hitam</span>
+        </div>
+        <div class="dock" id="dock"></div>
+        <div class="presets" id="presets"></div>
+      </div>
+
+      <div class="toasts" id="toasts"></div>
+
+      <div class="loader" id="loader">
+        <div class="loader-ring"></div>
+        <p>Menyiapkan model 3D</p>
+      </div>
+    </div>
+    <noscript>
+      <p style="padding: 24px; font-family: system-ui, sans-serif; color: #ece9e2">
+        Dashboard ini membutuhkan JavaScript dan WebGL.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

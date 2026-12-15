@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRASENSE · Pemantauan</title>
+<link rel="icon" href="/static/tramark.png">
+<link rel="stylesheet" href="/static/style.css">
+<script>document.documentElement.dataset.theme=localStorage.theme||'dark'</script>
+<script src="/static/vendor/lucide.min.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#dashboard"><span class="brandIcon"><i data-lucide="trash-2"></i></span>TRASENSE</a>
+<nav>
+<a href="#dashboard"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+<a href="#model-3d"><i data-lucide="box"></i>Model 3D</a>
+<a href="#riwayat"><i data-lucide="history"></i>Riwayat</a>
+<a href="#pengaturan"><i data-lucide="settings-2"></i>Pengaturan</a>
+</nav>
+<div class="tools">
+{% if demo %}<button id="simulation" class="demo"><i data-lucide="sliders-horizontal"></i>Simulasi</button>{% else %}
+<a class="connection" href="#sistem" id="mqtt"><span class="dot"></span><span id="mqttLabel">Menghubungkan…</span></a>{% endif %}
+<span class="vline"></span>
+<button class="square" id="sound" aria-label="Aktifkan alarm" title="Aktifkan alarm"><i data-lucide="volume-x"></i></button>
+<button class="square" id="theme" title="Ganti tema" aria-label="Ganti tema"><i data-lucide="sun"></i></button>
+</div></div></header>
+<main class="wrap">
+<div class="pageHead"><div><h1 id="pageTitle">Pemantauan Sampah</h1>
+<p class="subtitle"><span id="liveDot" class="dot"></span><span id="summary">Mengambil data…</span></p></div>
+<div class="time"><i data-lucide="calendar-days"></i><span id="date"></span><span class="vline"></span><i data-lucide="clock-3"></i><span id="clock"></span></div></div>
+<div class="notice" id="notice" hidden role="alert"></div>
+<section id="studio" hidden></section>
+<section class="bins" id="bins">
+{% for i in [1,2] %}
+<article class="card bin b{{i}}" id="bin{{i}}">
+<div class="cardHead"><div class="name"><span class="symbol"><i data-lucide="trash-2"></i></span><h2>Tempat Sampah {{i}}</h2></div>
+<span class="badge" data-state="wait"><span class="dot"></span><span class="status">Menunggu</span></span></div>
+<div class="binBody">
+<div class="stage" id="stage{{i}}">
+<div class="floor"></div><canvas id="model{{i}}" aria-label="Model 3D tempat sampah {{i}}. Geser untuk memutar." tabindex="0"></canvas>
+<button class="expand square" title="Perbesar model 3D" aria-label="Perbesar model 3D tempat sampah {{i}}" data-id="{{i}}"><i data-lucide="expand"></i></button>
+</div>
+<div class="readings">
+<div class="level"><span class="pct">—</span><span class="unit">%</span></div>
+<div class="gauge"><div></div></div>
+<dl>
+<div><dt><i data-lucide="ruler"></i>Jarak sensor</dt><dd class="distance">—</dd></div>
+<div><dt><i data-lucide="refresh-cw"></i>Pembaruan</dt><dd class="age">—</dd></div>
+<div><dt><i data-lucide="inbox"></i>Pesan diterima</dt><dd class="count">0</dd></div>
+</dl>
+</div>
+</div>
+<dl class="stats">
+<div><dt>Terendah</dt><dd class="low">—</dd></div>
+<div><dt>Tertinggi</dt><dd class="high">—</dd></div>
+<div><dt>Rata-rata</dt><dd class="average">—</dd></div>
+<div><dt>Tren <small>(%/mnt)</small></dt><dd class="trend">—</dd></div>
+</dl>
+</article>
+{% endfor %}
+</section>
+<section class="card graph" id="graph">
+<div class="cardHead">
+<h2><i data-lucide="chart-no-axes-combined"></i>Riwayat tingkat isi</h2>
+<div class="legend">
+{% for i in [1,2] %}<button class="series b{{i}}" data-id="{{i}}" aria-pressed="true"><span></span>Tempat Sampah {{i}}</button>{% endfor %}
+</div>
+<div class="range"><i data-lucide="clock-3"></i><select id="minutes" aria-label="Rentang waktu">
+<option value="5">5 menit</option><option selected value="10">10 menit</option><option value="30">30 menit</option><option value="60">1 jam</option></select><i data-lucide="chevron-down"></i></div>
+<a href="/history" class="square" id="csv" title="Unduh CSV" aria-label="Unduh CSV"><i data-lucide="download"></i></a>
+</div>
+<div id="chart"><svg id="plot" role="img" aria-label="Grafik persentase isi kedua tempat sampah"></svg><div id="tip" hidden></div></div>
+</section>
+<section class="lower" id="lower">
+<article class="card" id="log"><div class="cardHead"><h2><i data-lucide="list"></i>Log kejadian</h2><a id="more" href="#riwayat">Lihat semua <i data-lucide="arrow-up-right"></i></a></div><div id="events"></div></article>
+<article class="card" id="sistem"><h2><i data-lucide="cpu"></i>Info sistem</h2><dl id="info"></dl></article>
+</section>
+<section class="settings" id="settings" hidden>
+<form class="card" id="calibration">
+<h2><i data-lucide="sliders-horizontal"></i>Kalibrasi sensor</h2>
+<p>Masukkan jarak dari sensor ke dasar saat kosong dan ke permukaan sampah saat penuh.</p>
+{% for i in [1,2] %}<fieldset class="b{{i}}"><legend>Tempat Sampah {{i}}</legend>
+<div class="pair">
+<label>Jarak kosong (cm)<input name="empty{{i}}" type="number" min="2" max="400" step="0.1" required></label>
+<label>Jarak penuh (cm)<input name="full{{i}}" type="number" min="2" max="400" step="0.1" required></label>
+</div></fieldset>{% endfor %}
+<fieldset><legend>Ambang status</legend>
+<div class="pair">
+<label>Batas terisi (%)<input name="warn" type="number" min="1" max="99" required></label>
+<label>Batas penuh (%)<input name="full" type="number" min="2" max="100" required></label>
+</div></fieldset>
+<p id="formError" role="alert" hidden></p>
+<button class="primary"><i data-lucide="save"></i>Simpan pengaturan</button>
+</form>
+<div class="side">
+<article class="card"><h2><i data-lucide="bell-ring"></i>Alarm penuh</h2><p>Alarm berbunyi saat salah satu tempat sampah mencapai batas penuh selama halaman terbuka.</p>
+<button id="sound2">Aktifkan suara</button></article>
+<article class="card"><h2><i data-lucide="database"></i>Riwayat dan log</h2><p>Grafik menyimpan hingga satu jam pembacaan. Penghapusan tidak mengubah kalibrasi atau penghitung pesan.</p>
+<button class="danger" id="reset"><i data-lucide="trash-2"></i>Hapus riwayat dan log</button></article>
+</div>
+</section>
+<footer><span>TRASENSE Monitoring</span><span>ESP32 DevKit V1 · 30 pin &nbsp; / &nbsp; {{ 'Mode simulasi' if demo else 'EMQX Cloud · TLS' if cloud else 'MQTT lokal' }}</span></footer>
+</main>
+<dialog id="viewer"><div class="cardHead"><h2 id="viewTitle"></h2><button class="square close" aria-label="Tutup"><i data-lucide="x"></i></button></div>
+<div id="large"></div><div class="viewerTools"><button id="home"><i data-lucide="rotate-ccw"></i>Posisi awal</button><button id="lid"><i data-lucide="box"></i><span>Lihat sensor</span></button></div>
+<p>Geser untuk memutar model. Tampilan tutup hanya simulasi 3D.</p>
+<button id="openStudio" class="primary"><i data-lucide="box"></i>Buka model lengkap TS001</button></dialog>
+<dialog id="confirm"><h2>Hapus riwayat dan log?</h2><p>Semua data grafik dan log kedua tempat sampah akan dihapus permanen.</p><div class="actions"><button class="close">Batal</button><button class="danger" id="clear">Ya, hapus</button></div></dialog>
+{% if demo %}<dialog id="sim"><h2>Simulasi sensor</h2><p>Ubah jarak untuk menguji status dan alarm. Mode ini tidak terhubung ke EMQX dan tidak menyimpan data sensor asli.</p>
+<form id="simulate"><div class="pair">{% for i in [1,2] %}<label>Sensor {{i}} (cm)<input id="input{{i}}" type="number" step="0.1" min="2" max="400" required></label>{% endfor %}</div>
+<div class="actions"><button type="button" class="close">Batal</button><button class="primary">Terapkan</button></div></form></dialog>{% endif %}
+<div id="toast" role="status" hidden></div>
+<script type="module" src="/static/app.js"></script>
+</body></html>

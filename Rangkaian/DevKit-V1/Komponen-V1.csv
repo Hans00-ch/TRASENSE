@@ -1,0 +1,14 @@
+﻿Ref.,Komponen,Spesifikasi rancangan,Per node,2 node,Fungsi / keterangan
+"BT1, BT2",Sel Li-ion 18650,"3,7 V per sel • label 3.500 mAh",2,4,"Dua sel seri, 7,4 V nominal"
+BH1,Holder 18650,Dua slot seri (2S),1,2,Sambungan K2 di dalam holder
+SW1,Sakelar SPDT,"COM, A, B • cek tipe aktual",1,2,Memutus jalur positif paket
+U1,Modul step-down,"LM2596S-ADJ • target 5,00 V",1,2,"Konversi daya, termasuk komponen internal"
+U2,ESP32 DevKit V1,"38 pin • VIN 5 V • logika 3,3 V",1,2,Mengolah jarak dan mengirim pesan MQTT
+S1,Sensor HC-SR04,5 V • 40 kHz • empat pin,1,2,Mengukur jarak ke permukaan
+R1,Resistor seri ECHO,1 kΩ • ¼ W • 5% sesuai proposal,1,2,Dari ECHO ke titik N
+R2,Resistor ke GND,2 kΩ • ¼ W • 5% sesuai proposal,1,2,Dari titik N ke GND
+J1,Terminal sekrup,Dua kutub • posisi perlu ditelusuri,1,2,Sambungan kabel pada PCB
+J2,Header sensor,Empat kontak • cek urutan pin,1,2,Koneksi S1 ke PCB
+PCB1,Papan berlubang,7 × 9 cm • perkiraan 30 × 24,1,2,Dudukan dan jalur komponen
+W1,Kabel dan konektor,"Kabel isolasi, solder, soket",1 set,2 set,Dua soket 1 × 19 per node bila sesuai
+SYS,Sistem bersama,"Hotspot, EMQX Cloud, laptop Flask",—,1 set,Dashboard web menggantikan ESP32 V4

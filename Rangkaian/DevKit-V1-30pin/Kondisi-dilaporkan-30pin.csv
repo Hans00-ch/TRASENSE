@@ -1,0 +1,3 @@
+﻿Status,Komponen,Ujung 1,Ujung 2,Keterangan
+Belum diverifikasi,R1 1 kΩ,ECHO,GPIO5,Tanpa pembagi. Jangan dinyalakan.
+Belum diverifikasi,R2 2 kΩ,GND ESP32,GND sensor,Kedua GND pada jalur yang sama. Tidak terhubung ke R1.

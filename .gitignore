@@ -1,0 +1,41 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+
+# env & secrets
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Berkas lokal Smart Trash
+.packages/
+__pycache__/
+*.pyc
+*.db*
+initial.csv
+mqtt.json
+firmware/SmartTrashC3/config.h
+
+*.dpapi
+runtime/
+*.pid
+
+.venv/
+arsip-*/
+.stop-*
+*.pem
+*.key
+*.pfx
+**/config.h
